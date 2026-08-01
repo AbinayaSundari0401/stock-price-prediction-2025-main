@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #FF4500, #800080, #FFD700, #4B0082);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Front Page Text Animation */
+.intro-text {
+    font-size: 65px; /* Bigger Text */
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    text-shadow: 2px 5px 15px rgba(0,0,0,0.3);
+    animation: zoomInOut 4s forwards;
+}
+
+@keyframes zoomInOut {
+    0% { opacity: 0; transform: scale(0.5); filter: blur(10px); }
+    50% { opacity: 1; transform: scale(1.1); filter: blur(0px); }
+    100% { opacity: 0; transform: scale(1.5); visibility: hidden; }
+}
+
+/* Professional Card Look */
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    text-align: center;
+    width: 450px;
+}
+
+/* Stylish Inputs */
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 15px;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+input:focus { transform: scale(1.02); box-shadow: 0 0 15px #FFD700; outline: none; }
+
+/* Animated Buttons */
+button {
+    background: linear-gradient(90deg, #FF4500, #FFD700);
+    color: #000;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.4s;
+    margin-top: 15px;
+    width: 100%;
+}
+
+button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 69, 0, 0.5);
+    background: linear-gradient(90deg, #FFD700, #FF4500);
+}
+
+.emoji { font-size: 70px; animation: bounce 1s infinite; margin: 15px 0; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+

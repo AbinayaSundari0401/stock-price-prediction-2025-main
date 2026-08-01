@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card">
+        {% if msg and not prediction %}
+            <p style="color: #ff4d4d; font-weight: bold;">{{ msg }}</p>
+        {% endif %}
+
+        {% if not prediction %}
+            <h3>See You Stock Price in Future (2026)</h3>
+            <form action="/dashboard" method="POST">
+                <input list="clist" name="company" placeholder="Select Company" required>
+                <datalist id="clist">{% for c in companies %}<option value="{{c}}">{% endfor %}</datalist>
+
+                <input list="slist" name="sector" placeholder="Select Sector" required>
+                <datalist id="slist">{% for s in sectors %}<option value="{{s}}">{% endfor %}</datalist>
+
+                <input type="number" step="any" name="open" placeholder="Open Price" required>
+                <input type="number" step="any" name="close" placeholder="Close Price" required>
+                <input type="number" name="volume" placeholder="Volume" required>
+                <input type="date" name="date" required>
+                
+                <button type="submit">Predict Sentiment</button>
+            </form>
+        {% endif %}
+
+        {% if prediction %}
+            <div class="result-container" style="animation: fadeIn 1s ease-in;">
+    <h2 style="color: #FFD700;">Prediction Result</h2>
+    <p style="font-size: 1.2rem;">On {{ date }}, the predicted price is:</p>
+    
+    <h1 style="font-size: 3rem; text-shadow: 0 0 10px #FFD700;">₹{{ prediction }}</h1>
+    
+    <div class="emoji-section">
+        <div class="emoji">
+            {% if emoji_type == 'happy' %}😊{% elif emoji_type == 'sad' %}😟{% else %}😐{% endif %}
+        </div>
+        <p style="font-weight: bold; font-size: 1.1rem;">{{ msg }}</p>
+    </div>
+    ...
+</div>
+
+                <div style="display: flex; gap: 10px; flex-direction: column;">
+                    <button onclick="window.location.href='/graph'" style="background: #800080;">See Stock Graph</button>
+                    <button onclick="window.location.href='/dashboard'" style="background: rgba(255,255,255,0.2);">Try Another Prediction</button>
+                    <button onclick="window.location.href='/'" style="background: white; color: black;">Go Home</button>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
